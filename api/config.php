@@ -39,6 +39,6 @@ return [
         ))),
     ],
     'logging' => [
-        'file' => getenv('TIMEBILL_LOG_FILE') ?: __DIR__ . '/../logs/send-email.log',
+        'file' => getenv('TIMEBILL_LOG_FILE') ?: dirname(dirname(__DIR__)) . '/private/logs/send-email.log',
     ],
 ];
