@@ -33,6 +33,25 @@ The API defaults to Hostinger SMTP on port 465 with SSL. Optional environment ov
 
 The default log path is `private/logs/send-email.log`, outside the public web root.
 
+## App and website integration contract
+
+- Android invoice email endpoint: `https://timebill.indiacybercafe.com/api/send-email.php`.
+- Method: `POST`, content type: `multipart/form-data`.
+- Required text fields: `invoice_no`, `client_name`, `client_email`, `work_name`, `status`, `duration`, `rate`, `amount`, `subtotal`, `tax`, `total`, `generated_date`, `generated_time`, `business_name`, and `business_email`.
+- Required file field: `invoice_pdf` (PDF, maximum 10 MB).
+- Optional numeric fields: `amount_value`, `subtotal_value`, `tax_value`, `discount_value`, and `total_value`. These are dot-decimal numeric values so the server can evaluate tax/discount correctly regardless of the user's display locale.
+- The endpoint returns JSON. Android must treat only HTTP 2xx with a successful API response as delivery success.
+
+Firebase project alignment:
+- Android Firebase project: `timebill-icc`.
+- Website Realtime Database URL: `https://timebill-icc-default-rtdb.firebaseio.com`.
+- Android app data is stored under per-installation guest nodes such as `users/{guestId}` and `profiles/{guestId}`.
+- Website forms write to the separate `contact_messages` and `issue_reports` nodes. They do not read or write the Android user's private session records.
+
+Exchange-rate provider:
+- Android requests reference rates from `https://api.frankfurter.app/latest?from={BASE}&to={QUOTE}`.
+- Frankfurter/ECB reference rates are informational and may not cover every ISO currency. If a currency pair is unsupported or the provider is unavailable, the app may use a cached rate or report that conversion is unavailable.
+
 ## Email API security note
 
 The Android client must not contain a reusable server API key. The current endpoint therefore applies a per-IP limit of 10 invoice emails per hour rather than trusting a secret embedded in the APK. This is an interim abuse-control, not user authentication. Before treating the endpoint as fully production-secure, deploy Firebase App Check (or an authenticated backend token flow) and verify tokens server-side. Also review the Firebase Realtime Database rules in the Firebase Console; repository code alone cannot prove those rules are safe.
