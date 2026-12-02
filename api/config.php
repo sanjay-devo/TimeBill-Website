@@ -7,7 +7,7 @@
 
 date_default_timezone_set('Asia/Kolkata');
 
-$privateSecretsFile = dirname(__DIR__) . '/private/timebill-secrets.php';
+$privateSecretsFile = dirname(dirname(__DIR__)) . '/private/timebill-secrets.php';
 $privateSecrets = [];
 
 if (is_file($privateSecretsFile)) {
