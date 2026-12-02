@@ -14,7 +14,15 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-$config = require __DIR__ . '/config.php';
+try {
+    $config = require __DIR__ . '/config.php';
+} catch (Throwable $error) {
+    error_log('TimeBill: Email API configuration could not be loaded.');
+    http_response_code(503);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['success' => false, 'message' => 'Email service is temporarily unavailable.']);
+    exit;
+}
 
 function jsonResponse(int $statusCode, array $payload): void {
     http_response_code($statusCode);
