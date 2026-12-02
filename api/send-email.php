@@ -506,6 +506,9 @@ foreach ($requiredFields as $field) {
 
 $data['client_email'] = sanitizeEmail((string) ($decoded['client_email'] ?? ''));
 $data['business_email'] = sanitizeEmail((string) ($decoded['business_email'] ?? ''));
+$data['business_phone'] = sanitizeText((string) ($decoded['business_phone'] ?? ''));
+$data['business_address'] = sanitizeText((string) ($decoded['business_address'] ?? ''));
+$data['discount'] = sanitizeText((string) ($decoded['discount'] ?? ''));
 
 if (!filter_var($data['client_email'], FILTER_VALIDATE_EMAIL)) {
     jsonResponse(422, ['success' => false, 'message' => 'Client email is invalid.']);
