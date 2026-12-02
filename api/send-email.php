@@ -495,8 +495,7 @@ foreach ($decoded as $key => $value) {
 
 $requiredFields = [
     'invoice_no', 'client_name', 'client_email', 'work_name', 'status', 'duration', 'rate', 'amount',
-    'subtotal', 'tax', 'total', 'generated_date', 'generated_time', 'business_name', 'business_email',
-    'business_phone', 'business_address'
+    'subtotal', 'tax', 'total', 'generated_date', 'generated_time', 'business_name', 'business_email'
 ];
 
 $data = [];
