@@ -110,6 +110,42 @@ function detectPdfMime(string $filePath): ?string {
     return null;
 }
 
+function enforceRateLimit(): void {
+    // Public mobile clients cannot safely embed a shared API secret. Apply a strict
+    // per-IP throttle until authenticated Firebase/App Check verification is deployed.
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $key = hash('sha256', $ip);
+    $file = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'timebill-email-' . $key . '.json';
+    $handle = @fopen($file, 'c+');
+    if ($handle === false) {
+        jsonResponse(503, ['success' => false, 'message' => 'Email service is temporarily unavailable.']);
+    }
+    if (!flock($handle, LOCK_EX)) {
+        fclose($handle);
+        jsonResponse(503, ['success' => false, 'message' => 'Email service is temporarily unavailable.']);
+    }
+    $raw = stream_get_contents($handle);
+    $state = is_string($raw) ? json_decode($raw, true) : null;
+    $now = time();
+    $windowStart = is_array($state) ? (int) ($state['window_start'] ?? 0) : 0;
+    $count = is_array($state) ? (int) ($state['count'] ?? 0) : 0;
+    if ($windowStart <= 0 || ($now - $windowStart) >= 3600) {
+        $windowStart = $now;
+        $count = 0;
+    }
+    if ($count >= 10) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        jsonResponse(429, ['success' => false, 'message' => 'Too many invoice emails. Please try again later.']);
+    }
+    rewind($handle);
+    ftruncate($handle, 0);
+    fwrite($handle, json_encode(['window_start' => $windowStart, 'count' => $count + 1]));
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+}
+
 function parseIncomingRequest(): array {
     $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
     $isJson = stripos($contentType, 'application/json') !== false;
@@ -422,7 +458,7 @@ if ($origin !== '') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, X-API-Key');
+    header('Access-Control-Allow-Headers: Content-Type');
     jsonResponse(200, ['success' => true, 'message' => 'Preflight OK.']);
 }
 
@@ -430,16 +466,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(405, ['success' => false, 'message' => 'Only POST requests are allowed.']);
 }
 
-if (!isset($_SERVER['HTTP_X_API_KEY']) || trim((string) $_SERVER['HTTP_X_API_KEY']) === '') {
-    jsonResponse(401, ['success' => false, 'message' => 'Missing API key.']);
-}
-
-$apiKey = trim((string) $_SERVER['HTTP_X_API_KEY']);
-$expectedApiKey = (string) ($config['api']['key'] ?? '');
-if ($expectedApiKey === '' || !hash_equals($expectedApiKey, $apiKey)) {
-    logError('Rejected request with invalid API key.');
-    jsonResponse(403, ['success' => false, 'message' => 'Invalid API key.']);
-}
+enforceRateLimit();
 
 $incoming = parseIncomingRequest();
 $decoded = $incoming['data'];
