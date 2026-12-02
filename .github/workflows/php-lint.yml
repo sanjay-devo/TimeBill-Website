@@ -24,6 +24,22 @@ jobs:
           test -f api/config.php
           test -f api/send-email.php
           grep -Fq 'https://timebill-icc-default-rtdb.firebaseio.com' firebase.js
+          grep -Fq "'invoice_no'" api/send-email.php
+          grep -Fq "'client_name'" api/send-email.php
+          grep -Fq "'client_email'" api/send-email.php
+          grep -Fq "'work_name'" api/send-email.php
+          grep -Fq "'status'" api/send-email.php
+          grep -Fq "'duration'" api/send-email.php
+          grep -Fq "'rate'" api/send-email.php
+          grep -Fq "'amount'" api/send-email.php
+          grep -Fq "'subtotal'" api/send-email.php
+          grep -Fq "'tax'" api/send-email.php
+          grep -Fq "'total'" api/send-email.php
+          grep -Fq "'generated_date'" api/send-email.php
+          grep -Fq "'generated_time'" api/send-email.php
+          grep -Fq "'business_name'" api/send-email.php
+          grep -Fq "'business_email'" api/send-email.php
+          grep -Fq "'invoice_pdf'" api/send-email.php
       - name: Lint PHP files
         run: |
           find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l
