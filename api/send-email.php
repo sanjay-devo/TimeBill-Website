@@ -239,7 +239,7 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $subtotal = htmlspecialchars($subtotalRaw, ENT_QUOTES, 'UTF-8');
     $discount = htmlspecialchars(sanitizeText($data['discount'] ?? ''), ENT_QUOTES, 'UTF-8');
     $discountRowHtml = '';
-    if (numericAmount($data['discount'] ?? 0) > 0.0) {
+    if (numericAmount($data['discount_value'] ?? $data['discount'] ?? 0) > 0.0) {
         $discountRowHtml = '<tr><td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td><td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">' . $discount . '</td></tr>';
     }
     $tax = htmlspecialchars($taxRaw, ENT_QUOTES, 'UTF-8');
@@ -250,7 +250,10 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $businessEmail = htmlspecialchars(sanitizeEmail($data['business_email'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessPhone = htmlspecialchars(sanitizeText($data['business_phone'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessAddress = nl2br(htmlspecialchars(sanitizeText($data['business_address'] ?? ''), ENT_QUOTES, 'UTF-8'));
-    $showTaxRow = numericAmount($taxRaw) > 0.0 || abs(numericAmount($subtotalRaw) - numericAmount($totalRaw)) > 0.005;
+    $taxNumeric = numericAmount($data['tax_value'] ?? $taxRaw);
+    $subtotalNumeric = numericAmount($data['subtotal_value'] ?? $subtotalRaw);
+    $totalNumeric = numericAmount($data['total_value'] ?? $totalRaw);
+    $showTaxRow = $taxNumeric > 0.005 || abs($subtotalNumeric - $totalNumeric) > 0.005;
     $taxRowHtml = '';
     if ($showTaxRow) {
         $taxRowHtml = <<<HTML
