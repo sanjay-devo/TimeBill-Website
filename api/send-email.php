@@ -223,12 +223,10 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $amount = htmlspecialchars(sanitizeText($data['amount'] ?? ''), ENT_QUOTES, 'UTF-8');
     $subtotal = htmlspecialchars(sanitizeText($data['subtotal'] ?? ''), ENT_QUOTES, 'UTF-8');
     $discount = htmlspecialchars(sanitizeText($data['discount'] ?? ''), ENT_QUOTES, 'UTF-8');
-    $discountRowHtml = $discount !== '' ? <<<HTML
-                <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$discount}</td>
-                </tr>
-HTML : '';
+    $discountRowHtml = '';
+    if ($discount !== '') {
+        $discountRowHtml = '<tr><td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td><td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">' . $discount . '</td></tr>';
+    }
     $tax = htmlspecialchars(sanitizeText($data['tax'] ?? ''), ENT_QUOTES, 'UTF-8');
     $total = htmlspecialchars(sanitizeText($data['total'] ?? ''), ENT_QUOTES, 'UTF-8');
     $generatedDate = htmlspecialchars(sanitizeText($data['generated_date'] ?? ''), ENT_QUOTES, 'UTF-8');
