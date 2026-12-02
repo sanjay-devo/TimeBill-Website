@@ -90,10 +90,35 @@ function numericAmount($value): float {
     if (is_int($value) || is_float($value)) {
         return is_finite((float) $value) ? (float) $value : 0.0;
     }
-    $normalized = preg_replace('/[^0-9.\\-]/u', '', (string) $value);
-    if ($normalized === '' || !is_numeric($normalized)) {
+
+    $normalized = preg_replace('/[^0-9,.\\-]/u', '', (string) $value);
+    if ($normalized === '') {
         return 0.0;
     }
+
+    $commaPosition = strrpos($normalized, ',');
+    $dotPosition = strrpos($normalized, '.');
+
+    if ($commaPosition !== false && $dotPosition !== false) {
+        if ($commaPosition > $dotPosition) {
+            $normalized = str_replace('.', '', $normalized);
+            $normalized = str_replace(',', '.', $normalized);
+        } else {
+            $normalized = str_replace(',', '', $normalized);
+        }
+    } elseif ($commaPosition !== false) {
+        $commaCount = substr_count($normalized, ',');
+        if ($commaCount === 1) {
+            $normalized = str_replace(',', '.', $normalized);
+        } else {
+            $normalized = str_replace(',', '', $normalized);
+        }
+    }
+
+    if (!is_numeric($normalized)) {
+        return 0.0;
+    }
+
     $amount = (float) $normalized;
     return is_finite($amount) ? $amount : 0.0;
 }
