@@ -1,35 +1,38 @@
 <?php
-/**
- * TimeBill email API configuration.
- * Secrets are loaded from Hostinger's private/timebill-secrets.php,
- * which must remain outside version control and public web access.
- */
 
 date_default_timezone_set('Asia/Kolkata');
 
 $privateSecretsFile = dirname(dirname(__DIR__)) . '/private/timebill-secrets.php';
-$privateSecrets = [];
-
-if (is_file($privateSecretsFile)) {
-    $loadedSecrets = require $privateSecretsFile;
-    if (is_array($loadedSecrets)) {
-        $privateSecrets = $loadedSecrets;
-    }
+if (!is_file($privateSecretsFile) || !is_readable($privateSecretsFile)) {
+    error_log('TimeBill: private/timebill-secrets.php is missing or unreadable.');
+    throw new RuntimeException('TimeBill email configuration is unavailable.');
 }
 
-$smtpUsername = (string) ($privateSecrets['SMTP_EMAIL'] ?? getenv('TIMEBILL_SMTP_USERNAME') ?: '');
+$privateSecrets = require $privateSecretsFile;
+if (!is_array($privateSecrets)) {
+    throw new RuntimeException('TimeBill private secrets must return an array.');
+}
+
+$smtpEmail = trim((string) ($privateSecrets['SMTP_EMAIL'] ?? getenv('TIMEBILL_SMTP_USERNAME') ?: ''));
 $smtpPassword = (string) ($privateSecrets['SMTP_PASSWORD'] ?? getenv('TIMEBILL_SMTP_PASSWORD') ?: '');
 $apiKey = (string) ($privateSecrets['EMAIL_API_KEY'] ?? getenv('TIMEBILL_API_KEY') ?: '');
+
+if ($smtpEmail === '' || !filter_var($smtpEmail, FILTER_VALIDATE_EMAIL) || $smtpPassword === '') {
+    error_log('TimeBill: SMTP_EMAIL or SMTP_PASSWORD is missing or invalid.');
+    throw new RuntimeException('TimeBill SMTP credentials are incomplete.');
+}
+
+$privateLogDirectory = dirname(dirname(__DIR__)) . '/private/logs';
 
 return [
     'smtp' => [
         'host' => getenv('TIMEBILL_SMTP_HOST') ?: 'smtp.hostinger.com',
         'port' => (int) (getenv('TIMEBILL_SMTP_PORT') ?: 465),
         'encryption' => getenv('TIMEBILL_SMTP_ENCRYPTION') ?: 'ssl',
-        'username' => $smtpUsername,
+        'username' => $smtpEmail,
         'password' => $smtpPassword,
         'from_name' => 'TimeBill',
-        'from_email' => $smtpUsername,
+        'from_email' => $smtpEmail,
     ],
     'api' => [
         'key' => $apiKey,
@@ -39,6 +42,6 @@ return [
         ))),
     ],
     'logging' => [
-        'file' => getenv('TIMEBILL_LOG_FILE') ?: dirname(dirname(__DIR__)) . '/private/logs/send-email.log',
+        'file' => getenv('TIMEBILL_LOG_FILE') ?: $privateLogDirectory . '/send-email.log',
     ],
 ];
