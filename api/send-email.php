@@ -60,7 +60,7 @@ function validateRequiredFields(array $data): array {
     $required = [
         'invoice_no', 'client_name', 'client_email', 'work_name', 'status', 'duration', 'rate', 'amount',
         'subtotal', 'tax', 'total', 'generated_date', 'generated_time', 'business_name', 'business_email',
-        'business_phone', 'business_address'
+        
     ];
 
     $errors = [];
@@ -222,6 +222,13 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $rate = htmlspecialchars(sanitizeText($data['rate'] ?? ''), ENT_QUOTES, 'UTF-8');
     $amount = htmlspecialchars(sanitizeText($data['amount'] ?? ''), ENT_QUOTES, 'UTF-8');
     $subtotal = htmlspecialchars(sanitizeText($data['subtotal'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $discount = htmlspecialchars(sanitizeText($data['discount'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $discountRowHtml = $discount !== '' ? <<<HTML
+                <tr>
+                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td>
+                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$discount}</td>
+                </tr>
+HTML : '';
     $tax = htmlspecialchars(sanitizeText($data['tax'] ?? ''), ENT_QUOTES, 'UTF-8');
     $total = htmlspecialchars(sanitizeText($data['total'] ?? ''), ENT_QUOTES, 'UTF-8');
     $generatedDate = htmlspecialchars(sanitizeText($data['generated_date'] ?? ''), ENT_QUOTES, 'UTF-8');
@@ -366,6 +373,7 @@ HTML;
                   <td width="100%" style="padding:8px 0;font-size:13px;color:#7A6A63;text-align:left;white-space:nowrap;">Subtotal</td>
                   <td width="1" style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;white-space:nowrap;">{$subtotal}</td>
                 </tr>
+                {$discountRowHtml}
                 {$taxRowHtml}
                 <tr>
                   <td width="100%" style="padding:8px 0 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:left;white-space:nowrap;">Total</td>
