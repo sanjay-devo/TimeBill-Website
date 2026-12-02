@@ -19,6 +19,11 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+      - name: Verify website API and Firebase endpoint files
+        run: |
+          test -f api/config.php
+          test -f api/send-email.php
+          grep -Fq 'https://timebill-icc-default-rtdb.firebaseio.com' firebase.js
       - name: Lint PHP files
         run: |
           find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -r -n1 php -l
