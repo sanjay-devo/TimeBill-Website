@@ -78,6 +78,18 @@ function containsHeaderInjection(string $value): bool {
     return preg_match('/(?:\r|\n|%0d|%0a)/i', $value) === 1;
 }
 
+function numericAmount($value): float {
+    if (is_int($value) || is_float($value)) {
+        return is_finite((float) $value) ? (float) $value : 0.0;
+    }
+    $normalized = preg_replace('/[^0-9.\\-]/u', '', (string) $value);
+    if ($normalized === '' || !is_numeric($normalized)) {
+        return 0.0;
+    }
+    $amount = (float) $normalized;
+    return is_finite($amount) ? $amount : 0.0;
+}
+
 function buildAttachmentFilename(string $invoiceNo): string {
     $safeInvoice = preg_replace('/[^A-Za-z0-9._-]+/', '-', trim($invoiceNo)) ?: 'invoice';
     return 'Invoice-' . $safeInvoice . '.pdf';
@@ -221,21 +233,24 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $duration = htmlspecialchars(sanitizeText($data['duration'] ?? ''), ENT_QUOTES, 'UTF-8');
     $rate = htmlspecialchars(sanitizeText($data['rate'] ?? ''), ENT_QUOTES, 'UTF-8');
     $amount = htmlspecialchars(sanitizeText($data['amount'] ?? ''), ENT_QUOTES, 'UTF-8');
-    $subtotal = htmlspecialchars(sanitizeText($data['subtotal'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $subtotalRaw = sanitizeText($data['subtotal'] ?? '');
+    $totalRaw = sanitizeText($data['total'] ?? '');
+    $taxRaw = sanitizeText($data['tax'] ?? '');
+    $subtotal = htmlspecialchars($subtotalRaw, ENT_QUOTES, 'UTF-8');
     $discount = htmlspecialchars(sanitizeText($data['discount'] ?? ''), ENT_QUOTES, 'UTF-8');
     $discountRowHtml = '';
-    if ($discount !== '') {
+    if (numericAmount($data['discount'] ?? 0) > 0.0) {
         $discountRowHtml = '<tr><td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td><td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">' . $discount . '</td></tr>';
     }
-    $tax = htmlspecialchars(sanitizeText($data['tax'] ?? ''), ENT_QUOTES, 'UTF-8');
-    $total = htmlspecialchars(sanitizeText($data['total'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $tax = htmlspecialchars($taxRaw, ENT_QUOTES, 'UTF-8');
+    $total = htmlspecialchars($totalRaw, ENT_QUOTES, 'UTF-8');
     $generatedDate = htmlspecialchars(sanitizeText($data['generated_date'] ?? ''), ENT_QUOTES, 'UTF-8');
     $generatedTime = htmlspecialchars(sanitizeText($data['generated_time'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessName = htmlspecialchars(sanitizeText($data['business_name'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessEmail = htmlspecialchars(sanitizeEmail($data['business_email'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessPhone = htmlspecialchars(sanitizeText($data['business_phone'] ?? ''), ENT_QUOTES, 'UTF-8');
     $businessAddress = nl2br(htmlspecialchars(sanitizeText($data['business_address'] ?? ''), ENT_QUOTES, 'UTF-8'));
-    $showTaxRow = !(floatval($tax) === 0.0 && floatval($subtotal) === floatval($total));
+    $showTaxRow = numericAmount($taxRaw) > 0.0 || abs(numericAmount($subtotalRaw) - numericAmount($totalRaw)) > 0.005;
     $taxRowHtml = '';
     if ($showTaxRow) {
         $taxRowHtml = <<<HTML
@@ -513,6 +528,15 @@ if (!filter_var($data['client_email'], FILTER_VALIDATE_EMAIL)) {
 
 if (!filter_var($data['business_email'], FILTER_VALIDATE_EMAIL)) {
     jsonResponse(422, ['success' => false, 'message' => 'Business email is invalid.']);
+}
+
+if ($data['invoice_no'] === '' || $data['client_name'] === '' || $data['business_name'] === '') {
+    jsonResponse(422, ['success' => false, 'message' => 'Invoice number, client name and business name are required.']);
+}
+foreach (['amount', 'subtotal', 'tax', 'total'] as $amountField) {
+    if (numericAmount($data[$amountField]) < 0.0) {
+        jsonResponse(422, ['success' => false, 'message' => 'Invoice amounts cannot be negative.']);
+    }
 }
 
 $hasAttachment = false;
