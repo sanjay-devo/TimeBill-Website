@@ -273,7 +273,7 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     $discount = htmlspecialchars(sanitizeText($data['discount'] ?? ''), ENT_QUOTES, 'UTF-8');
     $discountRowHtml = '';
     if (numericAmount($data['discount_value'] ?? $data['discount'] ?? 0) > 0.0) {
-        $discountRowHtml = '<tr><td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Discount</td><td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">' . $discount . '</td></tr>';
+        $discountRowHtml = '<tr><td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Discount</td><td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">' . $discount . '</td></tr>';
     }
     $tax = htmlspecialchars($taxRaw, ENT_QUOTES, 'UTF-8');
     $total = htmlspecialchars($totalRaw, ENT_QUOTES, 'UTF-8');
@@ -291,27 +291,27 @@ function buildHtmlEmail(array $data, bool $hasAttachment = false): string {
     if ($showTaxRow) {
         $taxRowHtml = <<<HTML
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Tax</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$tax}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Tax</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$tax}</td>
                 </tr>
 HTML;
     }
     $attachmentNote = $hasAttachment
-        ? '<div style="font-size:13px;line-height:1.4;color:#F1D9B5;margin-top:10px;">The invoice PDF is attached to this email.</div>'
+        ? '<div style="font-size:13px;line-height:1.4;color:#CDCDCD;margin-top:10px;">The invoice PDF is attached to this email.</div>'
         : '';
 
     $attachmentCardHtml = $hasAttachment
         ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFDF9;border:1px solid #E4D8C8;border-radius:16px;padding:16px;">
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FCFCFC;border:1px solid #E8E8E8;border-radius:16px;padding:16px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
                   <td width="40" valign="top" style="padding-right:12px;text-align:left;vertical-align:top;">
-                    <div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:#F1D9B5;color:#4A231F;font-size:18px;">📎</div>
+                    <div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:#F3F3F3;color:#0D0D0D;font-size:18px;">📎</div>
                   </td>
                   <td width="100%" valign="top" style="text-align:left;vertical-align:top;">
-                    <div style="font-size:14px;font-weight:700;color:#4A231F;margin-bottom:4px;">Invoice PDF Attached</div>
-                    <div style="font-size:13px;line-height:1.5;color:#7A6A63;">The invoice PDF is attached to this email.</div>
+                    <div style="font-size:14px;font-weight:700;color:#0D0D0D;margin-bottom:4px;">Invoice PDF Attached</div>
+                    <div style="font-size:13px;line-height:1.5;color:#5D5D5D;">The invoice PDF is attached to this email.</div>
                   </td>
                 </tr>
               </table>
@@ -328,11 +328,11 @@ HTML;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Invoice from TimeBill</title>
 </head>
-<body style="margin:0;padding:14px;background-color:#FFFFFF;color:#2E1A17;font-family:Arial, Helvetica, sans-serif;">
+<body style="margin:0;padding:14px;background-color:#FFFFFF;color:#0D0D0D;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;max-width:800px;margin:0 auto;">
     <tr>
       <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:0 14px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:14px;background:#4A231F;border-radius:16px;overflow:hidden;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:14px;background:#0D0D0D;border-radius:16px;overflow:hidden;">
           <tr>
             <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:20px 18px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
@@ -341,16 +341,16 @@ HTML;
                     <img src="https://indiacybercafe.com/wp-content/uploads/2026/07/icon-1.png" width="40" height="40" alt="TimeBill Logo" style="display:block;border-radius:12px;">
                   </td>
                   <td valign="middle" width="100%" style="padding-right:12px;text-align:left;vertical-align:middle;">
-                    <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#F1D9B5;margin-bottom:4px;">TimeBill</div>
+                    <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#CDCDCD;margin-bottom:4px;">TimeBill</div>
                     <div style="font-size:24px;line-height:1.1;font-weight:bold;color:#FFFFFF;">Invoice Ready</div>
                   </td>
                   <td valign="middle" width="1" style="text-align:right;vertical-align:middle;white-space:nowrap;">
-                    <span style="display:inline-block;background:#D4AE7A;color:#4A231F;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;">#{$invoiceNo}</span>
+                    <span style="display:inline-block;background:#FFFFFF;color:#0D0D0D;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;">#{$invoiceNo}</span>
                   </td>
                 </tr>
                 <tr>
                   <td colspan="3" style="padding-top:14px;">
-                    <div style="font-size:14px;line-height:1.5;color:#F1D9B5;">Your invoice is ready.</div>
+                    <div style="font-size:14px;line-height:1.5;color:#CDCDCD;">Your invoice is ready.</div>
                     {$attachmentNote}
                   </td>
                 </tr>
@@ -361,32 +361,32 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4D8C8;border-radius:16px;padding:18px;">
-              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7A6A63;margin-bottom:12px;">Invoice Details</div>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:18px;">
+              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5D5D5D;margin-bottom:12px;">Invoice Details</div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Invoice Number</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$invoiceNo}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Invoice Number</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$invoiceNo}</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Invoice Date</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$generatedDate} at {$generatedTime}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Invoice Date</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$generatedDate} at {$generatedTime}</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Work Name</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$workName}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Work Name</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$workName}</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Duration</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$duration}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Duration</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$duration}</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Rate</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$rate}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Rate</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$rate}</td>
                 </tr>
                 <tr>
-                  <td style="padding:8px 0;font-size:13px;color:#7A6A63;white-space:nowrap;">Amount</td>
-                  <td style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;">{$amount}</td>
+                  <td style="padding:8px 0;font-size:13px;color:#5D5D5D;white-space:nowrap;">Amount</td>
+                  <td style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;">{$amount}</td>
                 </tr>
               </table>
             </td>
@@ -395,17 +395,17 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4D8C8;border-radius:16px;padding:18px;">
-              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7A6A63;margin-bottom:12px;">Payment Summary</div>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:18px;">
+              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5D5D5D;margin-bottom:12px;">Payment Summary</div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
-                  <td width="100%" style="padding:8px 0;font-size:13px;color:#7A6A63;text-align:left;white-space:nowrap;">Total</td>
-                  <td width="1" style="padding:8px 0;font-size:22px;color:#4A231F;font-weight:700;text-align:right;white-space:nowrap;">{$total}</td>
+                  <td width="100%" style="padding:8px 0;font-size:13px;color:#5D5D5D;text-align:left;white-space:nowrap;">Total</td>
+                  <td width="1" style="padding:8px 0;font-size:22px;color:#0D0D0D;font-weight:700;text-align:right;white-space:nowrap;">{$total}</td>
                 </tr>
                 <tr>
-                  <td width="100%" style="padding:8px 0 0;font-size:13px;color:#7A6A63;text-align:left;white-space:nowrap;">Status</td>
+                  <td width="100%" style="padding:8px 0 0;font-size:13px;color:#5D5D5D;text-align:left;white-space:nowrap;">Status</td>
                   <td width="1" style="padding:8px 0 0;text-align:right;white-space:nowrap;">
-                    <span style="display:inline-block;background:#4CAF50;color:#FFFFFF;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;">{$statusText}</span>
+                    <span style="display:inline-block;background:#00A240;color:#FFFFFF;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;">{$statusText}</span>
                   </td>
                 </tr>
               </table>
@@ -415,18 +415,18 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4D8C8;border-radius:16px;padding:18px;">
-              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7A6A63;margin-bottom:12px;">Invoice Breakdown</div>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:18px;">
+              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5D5D5D;margin-bottom:12px;">Invoice Breakdown</div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
-                  <td width="100%" style="padding:8px 0;font-size:13px;color:#7A6A63;text-align:left;white-space:nowrap;">Subtotal</td>
-                  <td width="1" style="padding:8px 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:right;white-space:nowrap;">{$subtotal}</td>
+                  <td width="100%" style="padding:8px 0;font-size:13px;color:#5D5D5D;text-align:left;white-space:nowrap;">Subtotal</td>
+                  <td width="1" style="padding:8px 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;white-space:nowrap;">{$subtotal}</td>
                 </tr>
                 {$discountRowHtml}
                 {$taxRowHtml}
                 <tr>
-                  <td width="100%" style="padding:8px 0 0;font-size:13px;color:#2E1A17;font-weight:700;text-align:left;white-space:nowrap;">Total</td>
-                  <td width="1" style="padding:8px 0 0;font-size:13px;color:#4A231F;font-weight:700;text-align:right;white-space:nowrap;">{$total}</td>
+                  <td width="100%" style="padding:8px 0 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:left;white-space:nowrap;">Total</td>
+                  <td width="1" style="padding:8px 0 0;font-size:13px;color:#0D0D0D;font-weight:700;text-align:right;white-space:nowrap;">{$total}</td>
                 </tr>
               </table>
             </td>
@@ -435,15 +435,15 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFDF9;border:1px solid #E4D8C8;border-radius:16px;padding:16px;">
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FCFCFC;border:1px solid #E8E8E8;border-radius:16px;padding:16px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
                   <td width="40" valign="top" style="padding-right:12px;text-align:left;vertical-align:top;">
-                    <div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:#F1D9B5;color:#4A231F;font-size:18px;">📎</div>
+                    <div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:#F3F3F3;color:#0D0D0D;font-size:18px;">📎</div>
                   </td>
                   <td width="100%" valign="top" style="text-align:left;vertical-align:top;">
-                    <div style="font-size:14px;font-weight:700;color:#4A231F;margin-bottom:4px;">Invoice PDF Attached</div>
-                    <div style="font-size:13px;line-height:1.5;color:#7A6A63;">The invoice PDF is attached to this email.</div>
+                    <div style="font-size:14px;font-weight:700;color:#0D0D0D;margin-bottom:4px;">Invoice PDF Attached</div>
+                    <div style="font-size:13px;line-height:1.5;color:#5D5D5D;">The invoice PDF is attached to this email.</div>
                   </td>
                 </tr>
               </table>
@@ -453,26 +453,26 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4D8C8;border-radius:16px;padding:16px;">
-              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7A6A63;margin-bottom:10px;">Bill From</div>
-              <div style="font-size:13px;color:#2E1A17;font-weight:700;">{$businessName}</div>
-              <div style="font-size:13px;color:#7A6A63;padding-top:6px;">{$businessEmail} • {$businessPhone}</div>
-              <div style="font-size:13px;color:#7A6A63;padding-top:8px;line-height:1.5;">{$businessAddress}</div>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:16px;">
+              <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5D5D5D;margin-bottom:10px;">Bill From</div>
+              <div style="font-size:13px;color:#0D0D0D;font-weight:700;">{$businessName}</div>
+              <div style="font-size:13px;color:#5D5D5D;padding-top:6px;">{$businessEmail} • {$businessPhone}</div>
+              <div style="font-size:13px;color:#5D5D5D;padding-top:8px;line-height:1.5;">{$businessAddress}</div>
             </td>
           </tr>
         </table>
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4D8C8;border-radius:16px;padding:16px;">
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:16px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
                 <tr>
                   <td width="1" valign="middle" style="padding-right:12px;text-align:left;vertical-align:middle;">
                     <img src="https://indiacybercafe.com/wp-content/uploads/2026/07/icon-1.png" width="40" height="40" alt="TimeBill Logo" style="display:block;border-radius:12px;">
                   </td>
                   <td width="100%" valign="middle" style="padding-right:12px;text-align:left;vertical-align:middle;">
-                    <div style="font-size:15px;font-weight:bold;color:#4A231F;">Download TimeBill</div>
-                    <div style="font-size:13px;color:#7A6A63;line-height:1.4;margin-top:4px;">Track work. Generate invoices. Send instantly.</div>
+                    <div style="font-size:15px;font-weight:bold;color:#0D0D0D;">Download TimeBill</div>
+                    <div style="font-size:13px;color:#5D5D5D;line-height:1.4;margin-top:4px;">Track work. Generate invoices. Send instantly.</div>
                   </td>
                   <td width="1" valign="middle" style="text-align:right;vertical-align:middle;">
                     <a href="https://play.google.com/store/apps/details?id=com.timebill.stopwatch" target="_blank" style="display:inline-block;text-decoration:none;">
@@ -487,11 +487,11 @@ HTML;
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;min-width:100%;border-collapse:collapse;table-layout:fixed;">
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:0 0 4px;color:#7A6A63;font-size:12px;line-height:1.5;text-align:center;">© 2026 TimeBill</td>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:0 0 4px;color:#5D5D5D;font-size:12px;line-height:1.5;text-align:center;">© 2026 TimeBill</td>
           </tr>
           <tr>
-            <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:0;color:#7A6A63;font-size:12px;line-height:1.5;text-align:center;">
-              <a href="https://timebill.indiacybercafe.com" style="color:#6B3A33;text-decoration:none;">https://timebill.indiacybercafe.com</a>
+            <td width="100%" style="width:100%;display:block;box-sizing:border-box;padding:0;color:#5D5D5D;font-size:12px;line-height:1.5;text-align:center;">
+              <a href="https://timebill.indiacybercafe.com" style="color:#0D0D0D;text-decoration:none;">https://timebill.indiacybercafe.com</a>
             </td>
           </tr>
         </table>

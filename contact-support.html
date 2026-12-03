@@ -2,6 +2,9 @@
 <html class="scroll-smooth" lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Get in touch with TimeBill support for help, questions, feedback, or account-related concerns." />
     <title>Contact Support | TimeBill</title>
@@ -9,140 +12,9 @@
     <link rel="apple-touch-icon" href="https://indiacybercafe.com/wp-content/uploads/2026/07/icon-1.png" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script type="module" src="firebase.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "on-secondary": "#ffffff",
-              "secondary-fixed-dim": "#fbb5ab",
-              "tertiary-fixed-dim": "#a3d0bf",
-              "surface-tint": "#82524c",
-              "inverse-on-surface": "#ffedea",
-              "primary-fixed": "#ffdad6",
-              "surface": "#fff8f6",
-              "tertiary-fixed": "#beecda",
-              "tertiary-container": "#053529",
-              "secondary-container": "#feb8ae",
-              "surface-container-low": "#fff0ee",
-              "on-secondary-fixed-variant": "#6a3932",
-              "outline-variant": "#d6c2c0",
-              "secondary-fixed": "#ffdad5",
-              "on-error": "#ffffff",
-              "surface-container": "#ffe9e6",
-              "on-secondary-fixed": "#350f0b",
-              "on-background": "#2a1614",
-              "inverse-surface": "#412b27",
-              "primary": "#310f0c",
-              "on-tertiary": "#ffffff",
-              "on-primary-fixed-variant": "#673b36",
-              "on-primary-fixed": "#33110e",
-              "surface-bright": "#fff8f6",
-              "on-tertiary-fixed-variant": "#244e41",
-              "on-surface-variant": "#514442",
-              "on-tertiary-container": "#739f8f",
-              "error": "#ba1a1a",
-              "outline": "#847371",
-              "on-secondary-container": "#7a463f",
-              "on-primary": "#ffffff",
-              "surface-container-lowest": "#ffffff",
-              "surface-container-high": "#ffe2dd",
-              "on-surface": "#2a1614",
-              "background": "#fff8f6",
-              "surface-variant": "#ffdad5",
-              "inverse-primary": "#f6b7b0",
-              "surface-dim": "#f6d2cc",
-              "on-tertiary-fixed": "#002118",
-              "primary-container": "#4a231f",
-              "tertiary": "#001e16",
-              "error-container": "#ffdad6",
-              "surface-container-highest": "#ffdad5",
-              "secondary": "#865048",
-              "on-primary-container": "#c08881",
-              "on-error-container": "#93000a",
-              "primary-fixed-dim": "#f6b7b0"
-            },
-            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
-            spacing: {
-              "section-gap": "64px",
-              unit: "8px",
-              "stack-sm": "8px",
-              "stack-lg": "32px",
-              "container-margin": "24px",
-              gutter: "16px",
-              "stack-md": "16px"
-            },
-            fontFamily: {
-              "display-lg": ["Inter"],
-              "body-md": ["Inter"],
-              "headline-md": ["Inter"],
-              "label-sm": ["Inter"],
-              "headline-lg": ["Inter"],
-              "label-md": ["Inter"],
-              "display-lg-mobile": ["Inter"],
-              "body-lg": ["Inter"]
-            },
-            fontSize: {
-              "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
-              "body-md": ["16px", { lineHeight: "1.5", letterSpacing: "0em", fontWeight: "400" }],
-              "headline-md": ["24px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
-              "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }],
-              "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
-              "label-md": ["14px", { lineHeight: "1.4", letterSpacing: "0.02em", fontWeight: "500" }],
-              "display-lg-mobile": ["36px", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "700" }],
-              "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0em", fontWeight: "400" }]
-            }
-          }
-        }
-      };
-    </script>
-    <style>
-      body {
-        background-color: #F5ECDD;
-        color: #2a1614;
-      }
-      .glass-header {
-        background: rgba(245, 236, 221, 0.4);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-      }
-      .luxury-card {
-        background-color: #F8F4EF;
-        box-shadow: 0px 4px 20px rgba(74, 35, 31, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-      .luxury-card:active {
-        transform: scale(0.98);
-      }
-      .btn-primary {
-        background-color: #4A231F;
-        color: white;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-      }
-      .btn-primary:active {
-        transform: scale(0.95);
-        opacity: 0.9;
-      }
-      .btn-secondary {
-        border: 1px solid #E4D8C8;
-        color: #4A231F;
-        background-color: transparent;
-        transition: transform 0.2s ease, background-color 0.2s ease;
-      }
-      .btn-secondary:active {
-        transform: scale(0.95);
-        background-color: rgba(228, 216, 200, 0.3);
-      }
-      .badge-subtle {
-        background-color: rgba(107, 58, 51, 0.1);
-        color: #6B3A33;
-      }
-    </style>
+    <script src="assets/design-system.js"></script>
+    <link rel="stylesheet" href="assets/design-system.css" />
   </head>
   <body class="antialiased font-body-md text-body-md min-h-screen flex flex-col">
     <header class="fixed top-0 left-0 right-0 w-full z-50 glass-header px-container-margin py-stack-md flex justify-between items-center md:hidden">
@@ -153,15 +25,15 @@
       <a class="btn-primary font-label-md text-label-md px-4 py-2 rounded-full" href="https://play.google.com/store/apps/details?id=com.timebill.stopwatch" target="_blank" rel="noopener noreferrer">Get Started</a>
     </header>
 
-    <nav class="hidden md:flex justify-between items-center left-0 right-0 w-full px-container-margin py-stack-md fixed top-0 z-50 bg-surface/40 backdrop-blur-md border-b border-outline-variant/20 shadow-sm">
+    <nav class="hidden md:flex justify-between items-center left-0 right-0 w-full px-container-margin py-stack-md fixed top-0 z-50 bg-surface/40 backdrop-blur-md border-b border-outline-variant/20 ">
       <div class="flex items-center gap-3 text-headline-md font-headline-lg tracking-tight text-primary">
         <img src="https://indiacybercafe.com/wp-content/uploads/2026/07/icon-1.png" alt="TimeBill icon" class="w-8 h-8 object-cover rounded-full" />
         <span>TimeBill</span>
       </div>
       <div class="flex gap-stack-lg">
-        <a class="text-primary font-semibold border-b-2 border-secondary font-label-md text-label-md hover:bg-primary-container/10 transition-colors duration-300 px-2 py-1" href="index.html">Home</a>
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-primary-container/10 transition-colors duration-300 px-2 py-1" href="index.html">Home</a>
         <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-primary-container/10 transition-colors duration-300 px-2 py-1" href="help-faq.html">FAQ</a>
-        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-primary-container/10 transition-colors duration-300 px-2 py-1" href="contact-support.html">Contact</a>
+        <a class="text-primary font-semibold border-b-2 border-secondary font-label-md text-label-md hover:bg-primary-container/10 transition-colors duration-300 px-2 py-1" aria-current="page" href="contact-support.html">Contact</a>
       </div>
       <a class="btn-primary font-label-md text-label-md px-6 py-2 rounded-full active:scale-95 transition-transform duration-200" href="https://play.google.com/store/apps/details?id=com.timebill.stopwatch" target="_blank" rel="noopener noreferrer">Get Started</a>
     </nav>

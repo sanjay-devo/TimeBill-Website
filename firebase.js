@@ -33,27 +33,28 @@ export function showDialog({ title, message, type = "success" }) {
   overlay.setAttribute("aria-modal", "true");
   overlay.style.position = "fixed";
   overlay.style.inset = "0";
-  overlay.style.background = "rgba(17, 24, 39, 0.55)";
+  overlay.style.background = "rgba(0, 0, 0, 0.5)";
   overlay.style.display = "flex";
   overlay.style.alignItems = "center";
   overlay.style.justifyContent = "center";
   overlay.style.padding = "20px";
   overlay.style.zIndex = "99999";
 
-  const accentColor = type === "error" ? "#b91c1c" : "#4A231F";
-  const accentBg = type === "error" ? "#fef2f2" : "#f3e8dc";
+  // Colors follow design.md tokens via CSS variables from assets/design-system.css.
+  const accentColor = type === "error" ? "rgb(var(--tb-danger, 224 46 42))" : "rgb(var(--tb-ink, 13 13 13))";
+  const accentBg = type === "error" ? "rgb(var(--tb-danger-soft, 253 236 235))" : "rgb(var(--tb-secondary, 243 243 243))";
 
   overlay.innerHTML = `
-    <div style="width:100%;max-width:420px;background:#fff8f6;border:1px solid #e4d8c8;border-radius:1rem;box-shadow:0 18px 45px rgba(74,35,31,0.16);padding:24px 24px 20px;">
+    <div style="width:100%;max-width:420px;background:rgb(var(--tb-surface, 255 255 255));border:1px solid rgb(var(--tb-border, 232 232 232));border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,0.08);padding:24px;font-family:var(--tb-font, system-ui, sans-serif);">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <div style="width:40px;height:40px;border-radius:9999px;display:grid;place-items:center;background:${accentBg};color:${accentColor};font-size:20px;">
           ${type === "error" ? "⚠" : "✓"}
         </div>
-        <h3 style="font-size:1.1rem;font-weight:700;color:#4A231F;margin:0;">${title}</h3>
+        <h3 style="font-size:20px;line-height:28px;font-weight:600;color:rgb(var(--tb-ink, 13 13 13));margin:0;">${title}</h3>
       </div>
-      <p style="margin:0 0 16px;color:#514442;line-height:1.6;white-space:pre-line;">${message}</p>
+      <p style="margin:0 0 20px;color:rgb(var(--tb-ink-secondary, 93 93 93));font-size:14px;line-height:20px;white-space:pre-line;">${message}</p>
       <div style="display:flex;justify-content:flex-end;">
-        <button type="button" style="background:#4A231F;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;">Close</button>
+        <button type="button" style="background:rgb(var(--tb-primary, 13 13 13));color:rgb(var(--tb-on-primary, 255 255 255));border:none;border-radius:9999px;min-height:44px;padding:0 20px;font-size:14px;font-weight:600;cursor:pointer;">Close</button>
       </div>
     </div>
   `;
